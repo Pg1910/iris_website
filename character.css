@@ -285,21 +285,6 @@ body::after {
   transition: translate 0.08s linear;
 }
 
-/* Cards tip in 3D toward the cursor. This drives the standalone `rotate`
-   property rather than `transform`, so the hover lift each card already
-   defines in `transform` keeps working alongside it. */
-.ak-split-grid,
-.tech-method-list,
-.job-list {
-  perspective: 1100px;
-}
-.tilt {
-  transition: rotate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.tilt.tipping {
-  transition: rotate 0.1s linear;
-}
-
 /* Images wipe in from the bottom rather than fading like everything else. */
 .wipe {
   /* A 300%-tall mask slid from bottom to top. The top third is opaque and the
@@ -567,8 +552,7 @@ body::after {
   .scroll-cue {
     display: none !important;
   }
-  .magnetic,
-  .tilt {
+  .magnetic {
     translate: none !important;
     transform: none !important;
   }

@@ -171,11 +171,10 @@
   }
 
   /* -------------------------------------------------------------------------
-     6. Pointer play: magnetic buttons, tilting cards, a marker on click
+    6. Pointer play: magnetic buttons and a marker on click
      ------------------------------------------------------------------------- */
 
   const MAGNETIC = ".button, .apply-button, .header-contact, .atlas-control";
-  const TILT = ".ak-split-card, .tech-method";
 
   function initMagnets() {
     if (calm() || !finePointer.matches) return;
@@ -192,30 +191,6 @@
       el.addEventListener("pointerleave", () => {
         el.classList.remove("pulled");
         el.style.translate = "";
-      });
-    });
-  }
-
-  function initTilt() {
-    if (calm() || !finePointer.matches) return;
-    all(TILT).forEach((card) => {
-      card.classList.add("tilt");
-      card.addEventListener("pointermove", (event) => {
-        if (event.pointerType !== "mouse") return;
-        const box = card.getBoundingClientRect();
-        const dx = (event.clientX - box.left) / box.width - 0.5;
-        const dy = (event.clientY - box.top) / box.height - 0.5;
-        // Axis-angle: the axis is perpendicular to the direction of the drag.
-        const ax = -dy;
-        const ay = dx;
-        const mag = Math.hypot(ax, ay);
-        if (mag < 0.002) return;
-        card.classList.add("tipping");
-        card.style.rotate = `${ax / mag} ${ay / mag} 0 ${mag * 9}deg`;
-      });
-      card.addEventListener("pointerleave", () => {
-        card.classList.remove("tipping");
-        card.style.rotate = "";
       });
     });
   }
@@ -352,7 +327,6 @@
     initWipes();
     initHighlights();
     initMagnets();
-    initTilt();
     initSurveyMarks();
   }
 

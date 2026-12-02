@@ -114,10 +114,24 @@
     pageTransition = null;
   });
 
+  function finishMenuClose(event) {
+    if (event.target !== mobileNav || event.animationName !== "menu-close")
+      return;
+    mobileNav.classList.remove("closing");
+    mobileNav.removeEventListener("animationend", finishMenuClose);
+  }
+
   function closeMenu() {
+    const wasOpen = menuToggle.getAttribute("aria-expanded") === "true";
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open navigation");
     mobileNav.classList.remove("open");
+    mobileNav.classList.remove("closing");
+    mobileNav.removeEventListener("animationend", finishMenuClose);
+    if (wasOpen && !motionReduced() && matchMedia("(max-width: 1000px)").matches) {
+      mobileNav.classList.add("closing");
+      mobileNav.addEventListener("animationend", finishMenuClose);
+    }
     mobileNav.inert = true;
     mainContent.inert = false;
     footer.inert = false;
@@ -185,17 +199,66 @@
   window.irisNavigate = showPage;
   window.irisToggleMenu = () => {
     const open = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", String(!open));
+    if (open) {
+      closeMenu();
+      return;
+    }
+    mobileNav.removeEventListener("animationend", finishMenuClose);
+    mobileNav.classList.remove("closing");
+    menuToggle.setAttribute("aria-expanded", "true");
     menuToggle.setAttribute(
       "aria-label",
-      open ? "Open navigation" : "Close navigation",
+      "Close navigation",
     );
-    mobileNav.classList.toggle("open", !open);
-    mobileNav.inert = open;
-    mainContent.inert = !open;
-    footer.inert = !open;
-    document.body.classList.toggle("menu-open", !open);
+    mobileNav.classList.add("open");
+    mobileNav.inert = false;
+    mainContent.inert = true;
+    footer.inert = true;
+    document.body.classList.add("menu-open");
   };
+  let touchStartY = null;
+  document.addEventListener(
+    "wheel",
+    (event) => {
+      if (
+        event.deltaY > 0 &&
+        menuToggle.getAttribute("aria-expanded") === "true"
+      )
+        closeMenu();
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    "touchstart",
+    (event) => {
+      if (menuToggle.getAttribute("aria-expanded") === "true")
+        touchStartY = event.touches[0]?.clientY ?? null;
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    "touchmove",
+    (event) => {
+      const currentY = event.touches[0]?.clientY;
+      if (
+        touchStartY !== null &&
+        currentY !== undefined &&
+        currentY < touchStartY - 8 &&
+        menuToggle.getAttribute("aria-expanded") === "true"
+      ) {
+        touchStartY = null;
+        closeMenu();
+      }
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    "touchend",
+    () => {
+      touchStartY = null;
+    },
+    { passive: true },
+  );
   document.addEventListener("keydown", (event) => {
     if (
       event.key === "Escape" &&
@@ -429,14 +492,14 @@
     ],
     ["Saumya J. Verma", "AGM · Business Development", "saumya.png"],
     ["Hitesh Sharma", "Project Manager", "hitesh.png"],
-    ["Ashish", "Project Coordinator", "ashish.png"],
+    ["Ashish Suhag", "Project Coordinator", "ashish.png"],
     ["Aditya Raj", "Business analyst", "adityaraj.png"],
-    ["Piyush", "Technical Lead - AI division", "piyush.jpeg"],
-    ["Vikas", "Assistant Surveyor", "Vikas.jpeg"],
-    ["Arko", "UI/UX & content", "arko.jpeg"],
-    ["Lakshay", "Machine learning intern", "lakshay.jpeg"],
-    ["Parth", "Machine learning intern", "parth.jpeg"],
-    ["Sahil", "MLE intern", "sahil.jpeg"],
+    ["Piyush Gupta", "Technical Lead - AI division", "piyush.jpeg"],
+    ["Vikar Chaudhary", "Assistant Surveyor", "Vikas.jpeg"],
+    ["Arko Halder", "UI/UX & content", "arko.jpeg"],
+    ["Lakshay Sharma", "Machine learning intern", "lakshay.jpeg"],
+    ["Parth Gupta", "Machine learning intern", "parth.jpeg"],
+    ["Sahil Pazare", "MLE intern", "sahil.jpeg"],
   ];
   const teamGrid = document.querySelector("#team-grid");
   team.forEach(([name, role, photo], index) => {
