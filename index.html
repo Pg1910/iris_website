@@ -17,11 +17,12 @@
   </title>
   <link as="font" crossorigin="" href="assets/fonts/barlow-600-latin.woff2" rel="preload" type="font/woff2" />
   <link as="font" crossorigin="" href="assets/fonts/source-sans-3-latin.woff2" rel="preload" type="font/woff2" />
-  <link href="styles.css?v=202611031546" rel="stylesheet" />
+  <link href="styles.css?v=202612030012" rel="stylesheet" />
   <link href="pages.css?v=202611031620" rel="stylesheet" />
   <link href="motion.css?v=202611031610" rel="stylesheet" />
   <link href="character.css?v=202610291700" rel="stylesheet" />
   <link href="team.css?v=4" rel="stylesheet" />
+  <link href="home-overrides.css?v=52" rel="stylesheet" />
   <link href="assets/brand-symbol.png" rel="icon" type="image/png" />
 </head>
 
@@ -93,7 +94,7 @@
         </article>
         <article aria-hidden="true" aria-roledescription="slide" class="home-carousel-slide" inert>
           <img alt="" aria-hidden="true" class="home-carousel-image" loading="lazy"
-            src="assets/extra_images/dragon-capsule-snowy-earth.png" />
+            src="assets/extra_images/hubble-earth-orbit.jpg" />
           <div class="home-carousel-copy">
             <h2>Innovative solutions</h2>
             <p>Empowering better decisions with aerial intelligence and geospatial technology.</p>
@@ -124,103 +125,115 @@
           </div>
         </div>
       </div>
-      <!-- ═══════════ Technologies Section (from old website) ═══════════ -->
-      <section aria-labelledby="home-tech-title" class="section home-technologies">
-        <div class="shell">
-          <h2 class="heading home-tech-heading" id="home-tech-title">Technologies</h2>
-          <div class="home-tech-grid">
-            <article class="home-tech-card" tabindex="0"><div class="tech-flip"><div class="tech-front">
-              <div class="home-tech-card-img">
-                <img alt="LiDAR 3D digital elevation model and terrain survey" height="490" loading="lazy"
-                  src="assets/technology/lidar-terrain-3d.jpg" width="735" />
-              </div>
-              <div class="home-tech-card-label">Lidar</div></div><div class="tech-back"><h3>Lidar</h3><p>Laser-scanned point clouds give us millimetre-accurate terrain models, even beneath dense vegetation.</p></div></div></article>
-            <article class="home-tech-card" tabindex="0"><div class="tech-flip"><div class="tech-front">
-              <div class="home-tech-card-img">
-                <img alt="Drone photogrammetry aerial surveying and field mapping" height="518" loading="lazy"
-                  src="assets/extra_images/pg.jpg" width="1024" />
-              </div>
-              <div class="home-tech-card-label">Photogrammetry</div></div><div class="tech-back"><h3>Photogrammetry</h3><p>Overlapping drone photos become orthomosaics, contours and 3D models, checked against ground control.</p></div></div></article>
-            <article class="home-tech-card" tabindex="0"><div class="tech-flip"><div class="tech-front">
-              <div class="home-tech-card-img">
-                <img alt="High-resolution satellite imagery of coastal port and urban landscape" height="682" loading="lazy"
-                  src="assets/technology/satellite-urban-port.jpg" width="1024" />
-              </div>
-              <div class="home-tech-card-label">Satellite</div></div><div class="tech-back"><h3>Satellite</h3><p>We turn high-resolution imagery into change maps and land-use insight for large areas.</p></div></div></article>
-            <article class="home-tech-card" tabindex="0"><div class="tech-flip"><div class="tech-front">
-              <div class="home-tech-card-img">
-                <img alt="Artificial Intelligence (AI) drone system for real-time object detection and geospatial analysis" height="600" loading="lazy"
-                  src="assets/akshaa/urban-park.jpg" width="800" />
-              </div>
-              <div class="home-tech-card-label">Artificial Intelligence (AI)</div></div><div class="tech-back"><h3>Artificial Intelligence (AI)</h3><p>Custom models detect objects and changes in imagery, then flag them for review.</p></div></div></article>
-            <article class="home-tech-card" tabindex="0"><div class="tech-flip"><div class="tech-front">
-              <div class="home-tech-card-img">
-                <img alt="Differential GPS (DGPS) satellite constellation and base station correction workflow" height="308" loading="lazy"
-                  src="assets/extra_images/DGPS.webp" width="486" />
-              </div>
-              <div class="home-tech-card-label">DGPS/ETS</div></div><div class="tech-back"><h3>DGPS/ETS</h3><p>RTK-grade control points and total-station checks keep every survey tied to ground truth.</p></div></div></article>
-            <article class="home-tech-card" tabindex="0"><div class="tech-flip"><div class="tech-front">
-              <div class="home-tech-card-img">
-                <img alt="Hydrographic survey vessel mapping seabed bathymetry with multibeam echo sounder" height="539" loading="lazy"
-                  src="assets/technology/hydrography-multibeam-sonar.jpg" width="1024" />
-              </div>
-              <div class="home-tech-card-label">Hydrography/Hydrology</div></div><div class="tech-back"><h3>Hydrography/Hydrology</h3><p>Multibeam sonar and echo sounders map seabed depths for ports, rivers and reservoirs.</p></div></div></article>
-          </div>
-          <div class="home-section-actions">
-            <a class="button primary" data-page="technology" href="#technology">
+      <!-- ═══════════ Technologies Section (bento grid) ═══════════ -->
+      <section aria-labelledby="home-tech-title" class="section tech-bento">
+        <div class="shell tech-bento-shell">
+          <div class="tech-bento-head">
+            <h2 class="tech-bento-title" id="home-tech-title">Our <span class="hl">technologies</span></h2>
+            <a class="button tech-bento-cta" data-page="technology" href="#technology">
               Explore technology
               <span aria-hidden="true" class="arrow"> → </span>
+            </a>
+          </div>
+          <div class="tech-bento-grid">
+            <a class="bento-tile bento-wide" data-page="technology" href="#technology">
+              <img alt="LiDAR 3D digital elevation model and terrain survey" height="490" loading="lazy" src="assets/technology/lidar-terrain-3d.jpg" width="735" />
+              <span class="bento-text">
+                <span class="bento-name">Lidar</span>
+                <span class="bento-desc">Laser-scanned point clouds give millimetre-accurate terrain models, even beneath dense vegetation.</span>
+              </span>
+            </a>
+            <a class="bento-tile" data-page="technology" href="#technology">
+              <img alt="Drone photogrammetry aerial surveying and field mapping" height="518" loading="lazy" src="assets/extra_images/pg.jpg" width="1024" />
+              <span class="bento-text">
+                <span class="bento-name">Photogrammetry</span>
+                <span class="bento-desc">Drone imagery turned into orthomosaics, contours and 3D models.</span>
+              </span>
+            </a>
+            <a class="bento-tile" data-page="technology" href="#technology">
+              <img alt="High-resolution satellite imagery of coastal port and urban landscape" height="682" loading="lazy" src="assets/technology/satellite-urban-port.jpg" width="1024" />
+              <span class="bento-text">
+                <span class="bento-name">Satellite</span>
+                <span class="bento-desc">Change maps and land-use insight across large areas.</span>
+              </span>
+            </a>
+            <a class="bento-tile" data-page="technology" href="#technology">
+              <img alt="Differential GPS (DGPS) satellite constellation and base station correction workflow" height="308" loading="lazy" src="assets/extra_images/DGPS.webp" width="486" />
+              <span class="bento-text">
+                <span class="bento-name">DGPS/ETS</span>
+                <span class="bento-desc">RTK-grade control that ties every survey to ground truth.</span>
+              </span>
+            </a>
+            <a class="bento-tile" data-page="technology" href="#technology">
+              <img alt="Hydrographic survey vessel mapping seabed bathymetry with multibeam sonar" height="539" loading="lazy" src="assets/technology/hydrography-multibeam-sonar.jpg" width="1024" />
+              <span class="bento-text">
+                <span class="bento-name">Hydrography/<wbr />Hydrology</span>
+                <span class="bento-desc">Multibeam sonar mapping of seabeds, rivers and reservoirs.</span>
+              </span>
+            </a>
+            <a class="bento-tile bento-wide" data-page="technology" href="#technology">
+              <img alt="Artificial Intelligence (AI) drone system for real-time object detection and geospatial analysis" height="600" loading="lazy" src="assets/akshaa/urban-park.jpg" width="800" />
+              <span class="bento-text">
+                <span class="bento-name">Artificial Intelligence</span>
+                <span class="bento-desc">Custom models detect objects and changes in imagery, then flag them for review.</span>
+              </span>
             </a>
           </div>
         </div>
       </section>
 
-      <!-- ═══════════ Solutions (Industry Verticals) Section ═══════════ -->
-      <section aria-labelledby="home-solutions-title" class="section home-technologies home-solutions-verticals">
-        <div class="shell">
-          <h2 class="heading home-tech-heading" id="home-solutions-title">Industry verticals</h2>
-          <div class="home-tech-grid">
-            <a class="home-tech-card" data-page="solutions" href="#solutions" aria-label="Railway Solutions"><div class="tech-flip"><div class="tech-front">
-              <div class="home-tech-card-img">
-                <img alt="Railway surveying and infrastructure solutions" height="518" loading="lazy"
-                  src="assets/extra_images/rail_survey.jpg" width="1024" />
-              </div>
-              <div class="home-tech-card-label">Railway</div></div><div class="tech-back"><h3>Railway</h3><p>Corridor surveys for alignment, track geometry and yard planning, delivered engineering-ready.</p></div></div></a>
-            <a class="home-tech-card" data-page="solutions" href="#solutions" aria-label="Road Solutions"><div class="tech-flip"><div class="tech-front">
-              <div class="home-tech-card-img">
-                <img alt="Road condition monitoring and highway engineering surveys" height="518" loading="lazy"
-                  src="assets/extra_images/one_design.jpeg" width="1024" />
-              </div>
-              <div class="home-tech-card-label">Road</div></div><div class="tech-back"><h3>Road</h3><p>Highway topography and condition surveys that support design, widening and rehabilitation.</p></div></div></a>
-            <a class="home-tech-card" data-page="solutions" href="#solutions" aria-label="Rural and Urban Solutions"><div class="tech-flip"><div class="tech-front">
-              <div class="home-tech-card-img">
-                <img alt="Rural and urban GIS digitization, 3D digital twins and cadastral mapping" height="518" loading="lazy"
-                  src="assets/verticals/rural_urban.webp" width="1024" />
-              </div>
-              <div class="home-tech-card-label">Rural &amp; Urban</div></div><div class="tech-back"><h3>Rural &amp; Urban</h3><p>GIS digitisation, cadastral mapping and 3D city models for confident planning.</p></div></div></a>
-            <a class="home-tech-card" data-page="solutions" href="#solutions" aria-label="Agriculture Solutions"><div class="tech-flip"><div class="tech-front">
-              <div class="home-tech-card-img">
-                <img alt="Agriculture and irrigation planning, crop health and watershed management" height="518" loading="lazy"
-                  src="assets/verticals/agriculture.webp" width="1024" />
-              </div>
-              <div class="home-tech-card-label">Agriculture</div></div><div class="tech-back"><h3>Agriculture</h3><p>Crop-health, irrigation and watershed mapping that helps farms and agencies decide faster.</p></div></div></a>
-            <a class="home-tech-card" data-page="solutions" href="#solutions" aria-label="Mining Solutions"><div class="tech-flip"><div class="tech-front">
-              <div class="home-tech-card-img">
-                <img alt="Mine pit and dump management, volume surveys and slope stability" height="518" loading="lazy"
-                  src="assets/verticals/mine.webp" width="1024" />
-              </div>
-              <div class="home-tech-card-label">Mine</div></div><div class="tech-back"><h3>Mine</h3><p>Pit and dump volumes, slope checks and progress surveys, repeatable every cycle.</p></div></div></a>
-            <a class="home-tech-card" data-page="solutions" href="#solutions" aria-label="Water Solutions"><div class="tech-flip"><div class="tech-front">
-              <div class="home-tech-card-img">
-                <img alt="Water surveying, dam inspections, flood monitoring and hydrology" height="518" loading="lazy"
-                  src="assets/verticals/water.webp" width="1024" />
-              </div>
-              <div class="home-tech-card-label">Water</div></div><div class="tech-back"><h3>Water</h3><p>Dam, canal and flood-plain surveys with bathymetry for safer water management.</p></div></div></a>
-          </div>
-          <div class="home-section-actions">
-            <a class="button primary" data-page="solutions" href="#solutions">
+      <!-- ═══════════ Solutions (Industry Verticals) Section (bento grid) ═══════════ -->
+      <section aria-labelledby="home-solutions-title" class="section tech-bento industry-bento">
+        <div class="shell tech-bento-shell">
+          <div class="tech-bento-head">
+            <h2 class="tech-bento-title" id="home-solutions-title">Industry <span class="hl">verticals</span></h2>
+            <a class="button tech-bento-cta" data-page="solutions" href="#solutions">
               Explore industry verticals
               <span aria-hidden="true" class="arrow"> → </span>
+            </a>
+          </div>
+          <div class="tech-bento-grid">
+            <a aria-label="Railway Solutions" class="bento-tile" data-page="solutions" href="#solutions">
+              <img alt="Railway surveying and infrastructure solutions" height="518" loading="lazy" src="assets/extra_images/rail_survey.jpg" width="1024" />
+              <span class="bento-text">
+                <span class="bento-name">Railway</span>
+                <span class="bento-desc">Corridor surveys for alignment, track geometry and yard planning, delivered engineering-ready.</span>
+              </span>
+            </a>
+            <a aria-label="Road Solutions" class="bento-tile" data-page="solutions" href="#solutions">
+              <img alt="Road condition monitoring and highway engineering surveys" height="518" loading="lazy" src="assets/extra_images/one_design.jpeg" width="1024" />
+              <span class="bento-text">
+                <span class="bento-name">Road</span>
+                <span class="bento-desc">Highway topography and condition surveys that support design, widening and rehabilitation.</span>
+              </span>
+            </a>
+            <a aria-label="Rural and Urban Solutions" class="bento-tile bento-wide" data-page="solutions" href="#solutions">
+              <img alt="Rural and urban GIS digitization, 3D digital twins and cadastral mapping" height="518" loading="lazy" src="assets/verticals/rural_urban.webp" width="1024" />
+              <span class="bento-text">
+                <span class="bento-name">Rural &amp; Urban</span>
+                <span class="bento-desc">GIS digitisation, cadastral mapping and 3D city models for confident planning.</span>
+              </span>
+            </a>
+            <a aria-label="Agriculture Solutions" class="bento-tile bento-wide" data-page="solutions" href="#solutions">
+              <img alt="Agriculture and irrigation planning, crop health and watershed management" height="518" loading="lazy" src="assets/verticals/agriculture.webp" width="1024" />
+              <span class="bento-text">
+                <span class="bento-name">Agriculture</span>
+                <span class="bento-desc">Crop-health, irrigation and watershed mapping that helps farms and agencies decide faster.</span>
+              </span>
+            </a>
+            <a aria-label="Mining Solutions" class="bento-tile" data-page="solutions" href="#solutions">
+              <img alt="Mine pit and dump management, volume surveys and slope stability" height="518" loading="lazy" src="assets/verticals/mine.webp" width="1024" />
+              <span class="bento-text">
+                <span class="bento-name">Mine</span>
+                <span class="bento-desc">Pit and dump volumes, slope checks and progress surveys, repeatable every cycle.</span>
+              </span>
+            </a>
+            <a aria-label="Water Solutions" class="bento-tile" data-page="solutions" href="#solutions">
+              <img alt="Water surveying, dam inspections, flood monitoring and hydrology" height="518" loading="lazy" src="assets/verticals/water.webp" width="1024" />
+              <span class="bento-text">
+                <span class="bento-name">Water</span>
+                <span class="bento-desc">Dam, canal and flood-plain surveys with bathymetry for safer water management.</span>
+              </span>
             </a>
           </div>
         </div>
@@ -281,14 +294,12 @@
                     src="assets/akshaa/defence-object-detection.jpeg" width="878" />
                 </button>
               </div>
-              <figcaption>
-                Object detection / automated multi-sensor imagery intelligence
-              </figcaption>
             </figure>
           </div>
         </div>
       </section>
-      <!-- ═══════════ Why Enterprises Trust Us ═══════════ -->
+      <!-- ═══════════ Why Enterprises Trust Us + clientele (one full-screen frame) ═══════════ -->
+      <div class="trust-frame">
       <section aria-labelledby="enterprise-trust-title" class="section enterprise-trust">
         <div class="shell">
           <h2 class="heading enterprise-trust-heading" id="enterprise-trust-title">
@@ -382,14 +393,14 @@
               <span> Northeast Frontier Railway </span>
             </div>
             <div class="client-logo">
-              <div class="client-logo-art" style="--client-image-width: 86.822px; --client-image-height: 86.822px; --client-image-left: 16.512px; --client-image-top: -19.969px">
-                <img alt="SA Infrastructure Consultants logo" height="200" src="assets/clients/sa-infra.png" width="200" />
+              <div class="client-logo-art">
+                <img alt="SA Infrastructure Consultants logo" height="100" src="assets/clients/sa-infra-trim.png" width="136" />
               </div>
               <span> SA Infrastructure Consultants </span>
             </div>
-            <div class="client-logo">
-              <div class="client-logo-art" style="--client-image-width: 140.088px; --client-image-height: 50.032px; --client-image-left: -4.003px; --client-image-top: 3.026px">
-                <img alt="SRK Consulting logo" height="600" src="assets/clients/srk-consulting.png" width="1680" />
+            <div class="client-logo client-logo-wide">
+              <div class="client-logo-art">
+                <img alt="SRK Consulting logo" height="96" src="assets/clients/srk-consulting-trim.png" width="800" />
               </div>
               <span> SRK Consulting </span>
             </div>
@@ -423,7 +434,7 @@
               </div>
               <span> Arkitechno </span>
             </div>
-            <div class="client-logo">
+            <div class="client-logo client-logo-wide">
               <div class="client-logo-art">
                 <img alt="Larsen &amp; Toubro logo" height="56" src="assets/clients/larsen-toubro-on-light.svg" width="303" />
               </div>
@@ -443,15 +454,39 @@
             </div>
             <div class="client-logo">
               <div class="client-logo-art">
-                <img alt="Border Roads Organisation (BRO) logo" height="279" src="assets/clients/bro.svg" width="359" />
+                <img alt="Border Roads Organisation (BRO) logo" height="350" src="assets/clients/bro-logo.png" width="346" />
               </div>
               <span> Border Roads Organisation (BRO) </span>
             </div>
             <div class="client-logo">
               <div class="client-logo-art">
-                <img alt="Indian Army logo" height="214" src="assets/clients/indian-army.svg" width="214" />
+                <img alt="Indian Army logo" height="480" src="assets/clients/indian-army-logo.png" width="426" />
               </div>
               <span> Indian Army </span>
+            </div>
+            <div class="client-logo">
+              <div class="client-logo-art">
+                <img alt="Bajaj Energy logo" height="112" src="assets/clients/bajaj-energy-logo.png" width="266" />
+              </div>
+              <span> Bajaj Energy </span>
+            </div>
+            <div class="client-logo">
+              <div class="client-logo-art">
+                <img alt="BARSYL logo" height="71" src="assets/clients/barsyl-logo.png" width="341" />
+              </div>
+              <span> BARSYL </span>
+            </div>
+            <div class="client-logo">
+              <div class="client-logo-art">
+                <img alt="HOLTEC logo" height="252" src="assets/clients/holtec-logo.png" width="224" />
+              </div>
+              <span> HOLTEC </span>
+            </div>
+            <div class="client-logo">
+              <div class="client-logo-art">
+                <img alt="SJ logo" height="474" src="assets/clients/sj-logo.png" width="474" />
+              </div>
+              <span> SJ </span>
             </div>
             <div class="client-logo">
               <div class="client-logo-art" style="--client-image-width: 73.068px; --client-image-height: 73.068px; --client-image-left: 27.297px; --client-image-top: -7.592px">
@@ -462,6 +497,7 @@
           </div>
         </div>
       </section>
+      </div>
       <section class="section visit-home" id="contact">
         <div class="shell">
           <div class="visit-grid">
@@ -477,7 +513,7 @@
             </div>
             <div class="visit-copy">
               <h2 tabindex="-1">
-                Discuss your project with our team.
+                Discuss your project with <span class="hl">our team</span>.
               </h2>
               <p>
                 Share your project location, scope, design stage and accuracy
@@ -524,7 +560,7 @@
         <div class="shell">
           <div class="section-head">
             <div>
-              <h2 class="heading">Sectors we <span class="hl">work in</span></h2>
+              <h2 class="heading"><span class="hl">Sectors</span></h2>
             </div>
           </div>
           <div class="solution-families">
@@ -537,7 +573,7 @@
                 </button>
               </div>
               <div class="service-copy">
-                <h2>Railway surveys</h2>
+                <h2><span class="sketch-underline">Railway and metro</span></h2>
                 <p>
                   Topography, alignment, structures, yards, drainage, and
                   existing assets are captured as one coordinated base for new
@@ -558,7 +594,7 @@
                 </button>
               </div>
               <div class="service-copy">
-                <h2>Roads &amp; highways</h2>
+                <h2><span class="sketch-underline">Roads &amp; highways</span></h2>
                 <p>
                   Mountain corridors and long rights of way are mapped with
                   the capture method suited to access, vegetation, relief, and
@@ -579,14 +615,14 @@
                 </button>
               </div>
               <div class="service-copy">
-                <h2>Infra &amp; land mapping</h2>
+                <h2><span class="sketch-underline">Urban and rural planning</span></h2>
                 <p>
                   Reality capture, feature extraction, and GIS-ready layers
                   help planners read land use, infrastructure, drainage, and
                   change without separating the map from its source.
                 </p>
                 <div class="solution-spec">
-                  <p><strong>Best suited to:</strong> Master plans · campuses · SEZs · utility and asset inventories</p>
+                  <p><strong>Methods:</strong> Master plans · campuses · SEZs · utility and asset inventories</p>
                   <p><strong>Outputs:</strong> Base maps · 3D context · land-use layers · planning exhibits</p>
                 </div>
               </div>
@@ -600,7 +636,7 @@
                 </button>
               </div>
               <div class="service-copy">
-                <h2>Mining &amp; earthworks</h2>
+                <h2><span class="sketch-underline">Mining</span></h2>
                 <p>
                   Repeatable terrain capture supports volume review, pit and
                   dump mapping, slope context, and pre/post activity
@@ -621,7 +657,7 @@
                 </button>
               </div>
               <div class="service-copy">
-                <h2>Water &amp; irrigation</h2>
+                <h2><span class="sketch-underline">Water &amp; irrigation</span></h2>
                 <p>
                   Hydrographic and aerial observations are brought together
                   for reservoirs, channels, dams, watersheds, irrigation, and
@@ -1016,7 +1052,7 @@
           <div class="tech-method-list">
             <article class="tech-method feature-method" id="tech-method-1">
               <div class="method-intro">
-                <h2>LiDAR</h2>
+                <h2 class="keep-case">LiDAR</h2>
                 <p>
                   LiDAR records the shape and height of a site using laser
                   pulses. It supports corridor surveys and terrain modelling,
@@ -1064,7 +1100,7 @@
             </article>
             <article class="tech-method feature-method" id="tech-method-3">
               <div class="method-intro">
-                <h2>Satellite sensing</h2>
+                <h2>Remote sensing</h2>
                 <p>
                   Satellite imagery provides a wider view of land,
                   infrastructure and environmental change. Repeated captures
@@ -1112,24 +1148,26 @@
             </article>
             <article class="tech-method feature-method" id="tech-method-5">
               <div class="method-intro">
-                <h2>Echo sounder &amp; sonar</h2>
+                <h2>Sonar and ADCP</h2>
                 <p>
-                  Acoustic pulses measure water depth and reveal the shape of
-                  the bed, supporting bathymetric surveys of rivers,
-                  reservoirs, lakes and other water bodies.
+                  Sonar maps underwater depth and bed features, while an ADCP
+                  measures water velocity through the water column. Together,
+                  they support bathymetric and flow surveys in rivers,
+                  reservoirs and coastal waters.
                 </p>
                 <div class="method-detail">
                   <p>
-                    Combined with positioning and water-level observations,
-                    sonar measurements help create depth surfaces, profiles
-                    and reliable context for water-resource planning.
+                    Sonar data, corrected for vessel position and water level,
+                    produces depth profiles and bathymetric surfaces. ADCP
+                    transects measure depth-resolved current velocities and
+                    help estimate river discharge.
                   </p>
                 </div>
               </div>
               <figure class="method-media">
-                <button aria-label="Enlarge hydrographic survey vessel mapping seabed bathymetry with multibeam echo sounder"
+                <button aria-label="Enlarge hydrographic survey vessel mapping seabed bathymetry with multibeam sonar"
                   class="image-open" onclick="irisPreviewImage(this)" type="button">
-                  <img alt="Hydrographic survey vessel mapping seabed bathymetry with multibeam echo sounder" height="539"
+                  <img alt="Hydrographic survey vessel mapping seabed bathymetry with multibeam sonar" height="539"
                     loading="lazy" src="assets/extra_images/echosounder.jpeg" width="1024" />
                 </button>
               </figure>
@@ -1328,6 +1366,64 @@
               </article>
               <article class="job-card">
                 <div>
+                  <h3>Image Annotation Expert</h3>
+                  <p>
+                    High-quality labels for aerial imagery, geospatial data and
+                    computer-vision projects.
+                  </p>
+                  <details class="job-description">
+                    <summary>
+                      Role details
+                      <span aria-hidden="true"> + </span>
+                    </summary>
+                    <div class="job-description-body">
+                      <h4>The work</h4>
+                      <ul>
+                        <li>
+                          Label features in aerial and satellite imagery for
+                          object detection, segmentation and classification.
+                        </li>
+                        <li>
+                          Draw accurate boxes, polygons or masks, following the
+                          task's class definitions and boundary rules.
+                        </li>
+                        <li>
+                          Apply guidance consistently for occlusion, image
+                          edges and uncertain examples; flag ambiguity instead
+                          of guessing.
+                        </li>
+                        <li>
+                          Review labels for completeness and consistency, fix
+                          quality issues and record recurring edge cases.
+                        </li>
+                      </ul>
+                      <h4>What you bring</h4>
+                      <p>
+                        Experience with image annotation for detection,
+                        segmentation or classification. Careful visual
+                        attention, comfort following a written taxonomy and
+                        confidence explaining uncertain cases are essential.
+                        Familiarity with aerial imagery, GIS or tools such as
+                        CVAT and Label Studio is useful.
+                      </p>
+                      <h4>What to send</h4>
+                      <p>
+                        Share an annotation sample or a short project summary.
+                        Explain the labeling rules you followed, how you
+                        checked quality and how you handled ambiguous images.
+                        Remove any confidential or personal data.
+                      </p>
+                    </div>
+                  </details>
+                </div>
+                <button aria-controls="application-panel" aria-expanded="false" class="button secondary apply-button"
+                  data-role="Image Annotation Expert" onclick="irisApply(this)" type="button">
+                  Apply
+                  <span aria-hidden="true" class="arrow"> ↓ </span>
+                </button>
+              </article>
+              <article class="job-card">
+                <div>
                   <h3>Business &amp; operations</h3>
                   <p>
                     Business development, project coordination and client
@@ -1511,36 +1607,6 @@
             Aerial and ground surveying, engineering mapping, and geospatial
             intelligence. Based in New Delhi.
           </p>
-          <div class="association-group">
-            <h3 class="association-label" id="footer-associations-label">Associations with</h3>
-            <ul aria-labelledby="footer-associations-label" class="association-list">
-              <li>
-                <a class="association-link association-link-wordmark" href="https://infracon.nic.in/" rel="noreferrer" target="_blank">
-                  <img alt="INFRACON" height="111" loading="lazy" src="assets/associations/infracon.png" width="284" />
-                </a>
-              </li>
-              <li>
-                <a class="association-link" href="https://sdsbitmesra.netlify.app/" rel="noreferrer" target="_blank">
-                  <img alt="Society for Data Science, BIT Mesra" height="200" loading="lazy" src="assets/associations/sds-bit-mesra.png" width="200" />
-                </a>
-              </li>
-              <li>
-                <a class="association-link association-link-wordmark" href="https://www.startupindia.gov.in/" rel="noreferrer" target="_blank">
-                  <img alt="Startup India" height="82" loading="lazy" src="assets/associations/startup-india.png" width="300" />
-                </a>
-              </li>
-              <li>
-                <a class="association-link association-link-wide" href="https://gdg.community.dev/" rel="noreferrer" target="_blank">
-                  <img alt="Google Developer Groups (GDG)" height="300" loading="lazy" src="assets/associations/gdg.svg" width="3003" />
-                </a>
-              </li>
-              <li>
-                <a class="association-link" href="https://www.iiti.ac.in/" rel="noreferrer" target="_blank">
-                  <img alt="IIT Indore" height="2420" loading="lazy" src="assets/associations/iit-indore.png" width="2420" />
-                </a>
-              </li>
-            </ul>
-          </div>
         </div>
         <div class="footer-col">
           <h3>Explore</h3>
@@ -1581,9 +1647,7 @@
               Global (US): +1 903 781 1119
             </a>
             <span class="address">
-              B-142, Sector 8, Dwarka
-              <br />
-              Opposite Pathway Library
+              B-142, Sector 8, Dwarka, Opposite Pathway Library
               <br />
               New Delhi, Delhi 110077
             </span>
@@ -1619,29 +1683,105 @@
                 <circle cx="17.5" cy="6.5" r="1.2"></circle>
               </svg>
             </a>
+            <!-- TODO: replace href with the official Iris Aerial X/Twitter profile URL -->
+            <a aria-label="Iris Aerial on X (Twitter)" href="https://x.com/" rel="noreferrer"
+              target="_blank" title="X (Twitter)">
+              <svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z">
+                </path>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-associations">
+          <div class="association-group incubation-group">
+            <h3 class="association-label" id="footer-incubation-label">In incubation with</h3>
+            <ul aria-labelledby="footer-incubation-label" class="association-list">
+              <li>
+                <a class="association-link" href="https://www.iitbhu.ac.in/" rel="noreferrer" target="_blank">
+                  <img alt="IIT BHU" height="1557" loading="lazy" src="assets/associations/iit-bhu.png" width="1539" />
+                </a>
+              </li>
+              <li>
+                <a class="association-link" href="https://www.iiti.ac.in/" rel="noreferrer" target="_blank">
+                  <img alt="IIT Indore" height="2420" loading="lazy" src="assets/associations/iit-indore.png" width="2420" />
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="association-group partner-group">
+            <h3 class="association-label" id="footer-associations-label">In associations with</h3>
+            <ul aria-labelledby="footer-associations-label" class="association-list">
+              <li>
+                <a class="association-link association-link-wordmark" href="https://infracon.nic.in/" rel="noreferrer" target="_blank">
+                  <img alt="INFRACON" height="111" loading="lazy" src="assets/associations/infracon.png" width="284" />
+                </a>
+              </li>
+              <li>
+                <a class="association-link" href="https://sdsbitmesra.netlify.app/" rel="noreferrer" target="_blank">
+                  <img alt="Society for Data Science, BIT Mesra" height="200" loading="lazy" src="assets/associations/sds-bit-mesra.png" width="200" />
+                </a>
+              </li>
+              <li>
+                <a class="association-link association-link-wordmark" href="https://www.startupindia.gov.in/" rel="noreferrer" target="_blank">
+                  <img alt="Startup India" height="82" loading="lazy" src="assets/associations/startup-india.png" width="300" />
+                </a>
+              </li>
+              <li>
+                <a class="association-link association-link-wide" href="https://gdg.community.dev/" rel="noreferrer" target="_blank">
+                  <img alt="Google Developer Groups (GDG)" height="300" loading="lazy" src="assets/associations/gdg.svg" width="3003" />
+                </a>
+              </li>
+              <li>
+                <a class="association-link association-link-wordmark" href="https://crridom.gov.in/" rel="noreferrer" target="_blank">
+                  <img alt="CSIR-CRRI (Central Road Research Institute)" height="93" loading="lazy" src="assets/associations/csir-crri.png" width="216" />
+                </a>
+              </li>
+              <li>
+                <a class="association-link" href="https://www.iahe.org.in/" rel="noreferrer" target="_blank">
+                  <img alt="Indian Academy of Highway Engineers (IAHE)" height="110" loading="lazy" src="assets/associations/iahe.png" width="114" />
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <a class="credit-button" href="https://github.com/Pg1910" rel="noreferrer" target="_blank">
-          <svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 24 24" width="16">
-            <path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1 .1-.7.4-1.3.7-1.6-2.6-.3-5.3-1.300-5.3-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0C17 5.300 18 5.600 18 5.600c.6 1.600.2 2.800.1 3.100.8.800 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.300c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5Z"></path>
-          </svg>
-          Kalsii
-        </a>
-        <span>
-          ©
-          <span id="year"> </span>
-          Iris Aerial Innovations Pvt. Ltd. · Established 2023
-        </span>
-        <span>Aerial magic unleashed</span>
+    </div>
+    <div class="footer-bottom-band">
+      <div class="shell">
+        <div class="footer-bottom">
+          <span>
+            ©
+            <span id="year"> </span>
+            Iris Aerial Innovations Pvt. Ltd. · Established 2023
+          </span>
+          <span>Aerial magic unleashed</span>
+        </div>
       </div>
     </div>
   </footer>
   <div aria-live="polite" class="toast" id="toast" role="status"></div>
-  <script defer="" src="site.js?v=202611031523"></script>
+  <script>
+    /* Size full-screen home sections from the header's real rendered height. */
+    (function () {
+      var header = document.querySelector(".site-header");
+      if (!header) return;
+      var set = function () {
+        var h = header.getBoundingClientRect().height;
+        var root = document.documentElement.style;
+        root.setProperty("--header-real", h + "px");
+        root.setProperty("--frame-px", Math.ceil(window.innerHeight - h) + "px");
+      };
+      set();
+      if ("ResizeObserver" in window) new ResizeObserver(set).observe(header);
+      window.addEventListener("resize", set);
+    })();
+  </script>
+  <script defer="" src="site.js?v=202612030001"></script>
   <script defer="" src="motion.js?v=202610291700"></script>
   <script defer="" src="character.js?v=202610291700"></script>
+  <script defer="" src="nav-hide.js?v=1"></script>
   <dialog aria-labelledby="image-viewer-caption" class="image-viewer" id="image-viewer">
     <button aria-label="Close image" autofocus="" class="image-viewer-close" onclick="irisCloseImage()" type="button">
       ×

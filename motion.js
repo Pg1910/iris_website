@@ -327,9 +327,9 @@
     }, 1500);
   }
 
-  /* -------------------------------------------------------------------------
-     8. Feel-good layer — header shadow and card tilt
-     ------------------------------------------------------------------------- */
+    /* -------------------------------------------------------------------------
+      8. Header shadow
+      ------------------------------------------------------------------------- */
 
   function initFeel() {
     const header = document.querySelector(".site-header");
@@ -350,23 +350,6 @@
     );
     update();
 
-    if (reduceMotion() || !matchMedia("(hover: hover)").matches) return;
-    document.querySelectorAll(".job-card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        card.classList.add("tilt");
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.setProperty("--rx", `${(x * 6).toFixed(2)}deg`);
-        card.style.setProperty("--ry", `${(-y * 6).toFixed(2)}deg`);
-        card.classList.add("is-tilting");
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.setProperty("--rx", "0deg");
-        card.style.setProperty("--ry", "0deg");
-        card.classList.remove("is-tilting");
-      });
-    });
   }
 
   /* ----------------------------------------------------------------------- */

@@ -748,22 +748,9 @@
   color: var(--ak-ink);
 }
 
-/* Flip the team snapshots in place without lifting or moving their cards. */
+/* Team snapshots keep their resting angle on hover. */
 #team .team-moment .image-open {
   cursor: zoom-in;
-  perspective: 900px;
-}
-#team .team-moment .image-open img {
-  transform-style: preserve-3d;
-  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-#team .team-moment .image-open:hover img {
-  transform: perspective(900px) rotateY(360deg) scale(1.025);
-}
-@media (prefers-reduced-motion: reduce) {
-  #team .team-moment .image-open img {
-    transition: none;
-  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -1343,9 +1330,7 @@
   border-radius: 14px;
   border: 8px solid var(--white);
   box-shadow: 0 16px 38px rgba(17, 49, 77, 0.12);
-  transition:
-    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .team-moment:nth-child(3n + 1) .image-open {
   transform: rotate(-1.6deg);
@@ -1357,7 +1342,6 @@
   transform: rotate(-0.7deg);
 }
 .team-moment .image-open:hover {
-  transform: rotate(0deg) translateY(-8px) scale(1.015);
   box-shadow: 0 28px 56px rgba(17, 49, 77, 0.2);
 }
 .team-moment figcaption {
@@ -2938,7 +2922,7 @@ body #careers .page-hero h1 {
   }
 
 /* ---------------------------------------------------------------------------
-   11. Feel-good layer — progress, wipes, shine, tilt, soft hovers
+  11. Feel-good layer — progress, wipes, shine, soft hovers
    --------------------------------------------------------------------------- */
 
 .site-header {
@@ -3028,17 +3012,6 @@ body #careers .page-hero h1 {
   transform: translateY(0) scale(0.97);
 }
 
-/* Cards pick up a gentle tilt towards the pointer */
-.tilt.tilt.tilt {
-  transform: perspective(900px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)) translateY(var(--lift, 0));
-  transition: transform 0.25s ease-out, box-shadow 0.4s ease;
-  will-change: transform;
-}
-.tilt.is-tilting {
-  --lift: -6px;
-  box-shadow: 0 22px 44px rgba(14, 79, 116, 0.2);
-}
-
 /* Trust items: icon bounce and a rising lift */
 .trust-item {
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -3099,9 +3072,6 @@ body #careers .page-hero h1 {
   .solutions-hero,
   .ak-hero {
     animation: none;
-  }
-  .tilt {
-    transform: none !important;
   }
 }
 
