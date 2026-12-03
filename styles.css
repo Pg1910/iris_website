@@ -1326,7 +1326,7 @@ html[data-motion="reduce"] *::after {
   min-height: 20px;
   margin: 0 0 8px;
   color: var(--on-dark);
-  font: 600 14px/1.4 var(--font-body);
+  font: 700 14px/1.4 var(--font-body);
 }
 .incubation-group {
   text-align: left;

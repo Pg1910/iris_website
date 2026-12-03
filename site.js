@@ -484,27 +484,28 @@
 
   const team = [
     ["Nikhil Saini", "Founder & CEO", "nikhil.png"],
-    ["Deep Kumar", "Co-founder & CTO", "deep_sir_new.jpeg"],
+    ["Deep Kumar", "Co-founder & CTO", "deep-2026-blazer.jpg"],
     [
       "Manjeet Singh Dhillon",
       "(Advisor - Water and irrigation), Retd. IES and former chairman of GFCC.",
       "manjeet_dhillon.png",
     ],
-    ["Saumya J. Verma", "AGM · Business Development", "saumya.png"],
-    ["Hitesh Sharma", "Project Manager", "hitesh.png"],
-    ["Ashish Suhag", "Project Coordinator", "ashish.png"],
+    ["Saumya Verma", "AGM · Business Development", "saumya.png"],
+    ["Hitesh Sharma", "Project Manager", "hitesh-2026.jpg"],
+    ["Ashish Suhag", "Project Coordinator", "ashish-2026-portrait.jpg"],
     ["Aditya Raj", "Business analyst", "adityaraj.png"],
-    ["Piyush Gupta", "Technical Lead - AI division", "piyush.jpeg"],
-    ["Vikar Chaudhary", "Assistant Surveyor", "Vikas.jpeg"],
+    ["Piyush Gupta", "Technical Lead - AI division", "piyush-2026-headshot.jpg"],
+    ["Vikar Chaudhary", "Assistant Surveyor", "vikas-2026-portrait.jpg"],
     ["Arko Halder", "UI/UX & content", "arko.jpeg"],
-    ["Lakshay Sharma", "Machine learning intern", "lakshay.jpeg"],
-    ["Parth Gupta", "Machine learning intern", "parth.jpeg"],
-    ["Sahil Pazare", "MLE intern", "sahil.jpeg"],
+    ["Lakshay Sharma", "AI Team", "lakshay.jpeg"],
+    ["Parth Gupta", "AI Team", "parth.jpeg"],
+    ["Sahil Pazare", "AI Team", "sahil-2026-headshot.jpg"],
   ];
   const teamGrid = document.querySelector("#team-grid");
   team.forEach(([name, role, photo], index) => {
     const article = document.createElement("article");
     article.className = `person-row${index < 2 ? " person-row-lead" : ""}`;
+    if (name === "Aditya Raj") article.classList.add("person-row-aditya");
     const portrait = document.createElement("div");
     portrait.className = "person-portrait";
     const image = document.createElement("img");
@@ -573,6 +574,135 @@
     if (viewerOpener?.isConnected && !viewerOpener.closest(".page")?.hidden)
       viewerOpener.focus({ preventScroll: true });
   });
+
+  // Team photo albums: the wall's photos (numbered 1-29 in page order) are
+  // grouped into collage cards; a card grows into a full album when opened.
+  const albumSource = document.querySelector("#crew-photo-source");
+  const albumCards = document.querySelector("#crew-albums");
+  const albumViewer = document.querySelector("#crew-album-viewer");
+  if (albumSource && albumCards && albumViewer) {
+    const photos = [...albumSource.querySelectorAll(".album-photo")];
+    const albums = [
+      { title: "Official Events", note: "Expos, talks and conferences", photos: [1, 4, 5, 9, 10, 12, 19, 16, 17, 18] },
+      { title: "Site Visits", note: "Out on the ground", photos: [3, 6, 30, 31, 32, 33, 34] },
+      { title: "Office Fun", note: "Breaks, games and cake", photos: [2, 13, 20] },
+      { title: "Outings", note: "Days away from the desk", photos: [11, 21, 36, 38, 39] },
+      { title: "Festivals", note: "Celebrating together", photos: [7, 8, 14, 22, 29] },
+      { title: "3rd Anniversary", note: "Celebrating three years together", photos: [15, 23, 24, 25, 26, 27, 28] },
+    ];
+    const panel = albumViewer.querySelector(".crew-album-panel");
+    const grid = albumViewer.querySelector("#crew-album-viewer-grid");
+    const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const plural = (n) => `${n} photo${n === 1 ? "" : "s"}`;
+    let openCard = null;
+    let closing = false;
+
+    albums.forEach((album, index) => {
+      const items = album.photos.map((n) => photos[n - 1]).filter(Boolean);
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "album-card";
+      card.style.setProperty("--card-index", index);
+      card.setAttribute("aria-haspopup", "dialog");
+      card.setAttribute("aria-label", `Open ${album.title} album, ${plural(items.length)}`);
+      const pile = document.createElement("span");
+      pile.className = "album-pile";
+      pile.dataset.count = Math.min(items.length, 3);
+      items.slice(0, 3).reverse().forEach((figure) => {
+        const source = figure.querySelector("img");
+        const img = document.createElement("img");
+        img.src = source.getAttribute("src");
+        img.alt = "";
+        img.loading = "lazy";
+        img.width = source.width;
+        img.height = source.height;
+        pile.append(img);
+      });
+      const copy = document.createElement("span");
+      copy.className = "album-card-copy";
+      copy.innerHTML = `<span class="album-card-title"></span>`;
+      copy.querySelector(".album-card-title").textContent = album.title;
+      card.append(pile, copy);
+      card.addEventListener("click", () => openAlbum(card, album, items));
+      albumCards.append(card);
+    });
+
+    // Transform that maps the open panel back onto the card it came from.
+    const fromCard = (card) => {
+      const a = card.getBoundingClientRect();
+      const b = panel.getBoundingClientRect();
+      return `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`;
+    };
+
+    function openAlbum(card, album, items) {
+      openCard = card;
+      albumViewer.querySelector("#crew-album-viewer-title").textContent = album.title;
+      grid.replaceChildren(
+        ...items.map((figure, i) => {
+          const copy = figure.cloneNode(true);
+          copy.style.setProperty("--photo-index", i);
+          copy.querySelector("img").loading = "eager";
+          return copy;
+        }),
+      );
+      grid.dataset.count = items.length;
+      document.documentElement.classList.add("crew-album-open");
+      albumViewer.showModal();
+      panel.scrollTop = 0;
+      if (reduceMotion()) return;
+      card.classList.add("is-opening");
+      panel.animate(
+        [
+          { transform: fromCard(card), opacity: 0.4, borderRadius: "14px" },
+          { transform: "none", opacity: 1, borderRadius: "18px" },
+        ],
+        { duration: 560, easing: "cubic-bezier(0.2, 0.85, 0.25, 1)" },
+      );
+      albumViewer.classList.remove("is-entering");
+      void albumViewer.offsetWidth;
+      albumViewer.classList.add("is-entering");
+    }
+
+    function closeAlbum() {
+      if (closing || !albumViewer.open) return;
+      const card = openCard;
+      const finish = () => {
+        closing = false;
+        albumViewer.close();
+      };
+      if (reduceMotion() || !card?.isConnected) return finish();
+      closing = true;
+      albumViewer.classList.add("is-leaving");
+      panel
+        .animate(
+          [
+            { transform: "none", opacity: 1 },
+            { transform: fromCard(card), opacity: 0 },
+          ],
+          { duration: 380, easing: "cubic-bezier(0.5, 0, 0.75, 0)", fill: "forwards" },
+        )
+        .finished.then(finish, finish);
+    }
+
+    albumViewer.addEventListener("close", () => {
+      albumViewer.classList.remove("is-entering", "is-leaving");
+      panel.getAnimations().forEach((animation) => animation.cancel());
+      document.documentElement.classList.remove("crew-album-open");
+      if (openCard) {
+        openCard.classList.remove("is-opening");
+        openCard.focus({ preventScroll: true });
+      }
+      grid.replaceChildren();
+    });
+    albumViewer.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeAlbum();
+    });
+    albumViewer.querySelector(".crew-album-close").addEventListener("click", closeAlbum);
+    albumViewer.addEventListener("click", (event) => {
+      if (event.target === albumViewer) closeAlbum();
+    });
+  }
 
   const appPanel = document.querySelector("#application-panel");
   const form = document.querySelector("#application-form");

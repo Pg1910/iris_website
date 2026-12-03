@@ -1046,13 +1046,16 @@ body[data-route="akshaa"] {
   border: 0;
   padding: 0;
   background: transparent;
-  border-radius: var(--r);
+  border-radius: 6px;
+  overflow: visible;
 }
 .ak-lens-main img {
   width: 100%;
   height: auto;
   object-fit: contain;
-  border-radius: 4px;
+  box-sizing: border-box;
+  border: 2px solid #000;
+  border-radius: 6px;
 }
 .ak-lens-main figcaption {
   font-size: 14px;
@@ -1342,6 +1345,14 @@ body[data-route="akshaa"] {
 }
 #akshaa .image-open:hover img {
   transform: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #akshaa .ak-lens-main > .image-open:hover {
+    z-index: 1;
+  }
+  #akshaa .ak-lens-main > .image-open:hover img {
+    transform: scale(1.025);
+  }
 }
 
 /* Technology catalogue. */

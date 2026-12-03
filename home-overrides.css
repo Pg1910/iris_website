@@ -47,9 +47,16 @@
   text-shadow: none;
 }
 body #home .hero-copy h1 {
-  font-size: clamp(32px, 4.4vw, 62px);
+  font-size: clamp(32px, 5.4vw, 72px);
+  font-weight: 700;
+  line-height: 1.04;
   letter-spacing: 0;
   text-transform: uppercase;
+}
+body #home .hero-copy > p {
+  font-size: clamp(18px, 2.1vw, 26px);
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 /* ---- 3. Section headings in capitals ------------------------------------- */
@@ -493,11 +500,13 @@ body #technology .page-hero h1 {
   font-size: clamp(22px, 4.6vw, 64px);
 }
 
-/* Client strip: very wide wordmarks (SRK Consulting, Larsen & Toubro) get a
-   wider slot so they display at a size that matches the other logos. */
-.client-band .client-logo.client-logo-wide {
-  --client-cell-width: 248px;
-  --client-art-width: 200px;
+/* Client strip: every logo is sized to the same visual footprint. Each
+   logo's inline size comes from its measured drawn area (padding in the file
+   ignored): equal area, capped at 64px tall and 210px wide, with the same
+   32px of space on each side, so square badges and long wordmarks read as
+   one even row. */
+.client-band .client-logo-art {
+  overflow: hidden;
 }
 
 /* Navigation bar hide-on-scroll (toggled by nav-hide.js): slides up smoothly */
@@ -559,5 +568,115 @@ body #technology .page-hero h1 {
   .footer-top > .footer-col:nth-of-type(4) .socials a {
     width: 46px;
     height: 46px;
+  }
+}
+
+/* Footer logos blend into the footer background: no white tiles behind the
+   incubation, association and social marks (the image files are transparent). */
+.site-footer .association-link,
+.site-footer .footer-top .socials a {
+  background: transparent;
+  box-shadow: none;
+}
+.site-footer .footer-top .socials a {
+  border-color: transparent;
+}
+
+/* Footer logos: larger on desktop so each mark is easy to read. The size
+   scales with the screen width (46px tiles at 1280px, up to 58px on wide
+   screens) so the row never runs into the social icons. The social icons use
+   the same row height so they stay lined up with the logos. */
+@media (min-width: 1001px) {
+  .site-footer {
+    --footer-logo: clamp(46px, 3.6vw, 58px);
+  }
+  .site-footer .association-list {
+    gap: clamp(10px, 0.9vw, 14px);
+  }
+  .site-footer .association-link {
+    width: var(--footer-logo);
+    height: var(--footer-logo);
+    padding: 3px;
+  }
+  .site-footer .association-link img {
+    max-height: calc(var(--footer-logo) - 6px);
+  }
+  .site-footer .association-link-wordmark {
+    width: calc(var(--footer-logo) * 2.1);
+  }
+  .site-footer .association-link-wide {
+    width: calc(var(--footer-logo) * 2.9);
+  }
+  .footer-top > .footer-col:nth-of-type(4) .socials a {
+    height: var(--footer-logo);
+  }
+}
+
+/* "Why Enterprises Trust Us": larger heading, same size as "Our Technologies" */
+#home .enterprise-trust-heading {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.1;
+  margin-bottom: clamp(28px, 3vw, 40px);
+}
+
+/* Clientele strip: the scrolling logos pause while the pointer is over them
+   (or a logo inside has keyboard focus) and resume when it leaves. */
+.client-band .marquee:hover .marquee-track,
+.client-band .marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* "In association with" logos: a step smaller than the incubation logos */
+@media (min-width: 1001px) {
+  .site-footer .partner-group {
+    --footer-logo: clamp(40px, 2.6vw, 48px);
+  }
+  /* keep them centred on the same line as the larger incubation logos */
+  .site-footer .partner-group .association-list {
+    min-height: clamp(46px, 3.6vw, 58px);
+  }
+}
+
+/* Entrance for cards that have their own hover lift (home bento tiles, case
+   study cards). Their hover transitions would cancel the standard fade, so
+   they rise in with a one-off animation instead; the hover lift is untouched. */
+[data-reveal="rise"] {
+  transform: none;
+}
+[data-reveal="rise"].in-view {
+  animation: reveal-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+}
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="rise"].in-view {
+    animation: none;
+  }
+}
+
+/* GDG logo: a wide 10:1 wordmark, so give it a wider slot to read larger */
+@media (min-width: 1200px) {
+  .site-footer .partner-group .association-link-wide {
+    width: calc(var(--footer-logo) * 3.4);
+  }
+}
+@media (min-width: 1400px) {
+  .site-footer .partner-group .association-link-wide {
+    width: min(calc(var(--footer-logo) * 4.1), 168px);
+  }
+}
+
+/* IAHE seal: a step larger than the other round logos */
+@media (min-width: 1001px) {
+  .site-footer .partner-group .association-link-iahe {
+    width: calc(var(--footer-logo) * 1.22);
+    height: calc(var(--footer-logo) * 1.22);
+  }
+  .site-footer .partner-group .association-link-iahe img {
+    max-height: calc(var(--footer-logo) * 1.22 - 6px);
   }
 }
