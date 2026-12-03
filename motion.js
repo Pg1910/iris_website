@@ -78,6 +78,14 @@
     [".client-band .section-head > *", ""],
     [".footer-top > *", ""],
     [".akshaa-grid-gallery .image-open", "zoom"],
+    // Added: home bento tiles, trust points, case study cards, client strip
+    // and the Akshaa contact band were arriving with no entrance at all.
+    [".bento-tile", "rise"],
+    [".trust-item", ""],
+    [".case-visual", "rise"],
+    [".album-card", "rise"],
+    [".client-band .marquee", ""],
+    [".ak-contact-copy", "left"],
   ];
 
   function initReveal() {

@@ -49,9 +49,10 @@
 #team .person-portrait::after { display: none; }
 #team .people-grid .person-portrait .image-open { display: block; width: 100%; height: 280px; border-radius: 4px; background: transparent; cursor: zoom-in; }
 #team .people-grid .person-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; mix-blend-mode: normal; }
+#team .people-grid .person-row-aditya .person-portrait img { object-position: center 50%; transform: translateX(-9%) scale(1.5); }
 #team .people-grid .person-row:nth-child(-n+2) .person-portrait .image-open { height: 390px; }
 #team .people-grid .person-row:nth-child(-n+2) .person-portrait img { height: 100%; }
-#team .people-grid .person-row:nth-child(2) .person-portrait img { object-fit: contain; object-position: center; padding: 12px; transform: scale(1.5) !important; }
+#team .people-grid .person-row:nth-child(2) .person-portrait img { object-fit: cover; object-position: center 20%; }
 #team .person-row:hover .person-portrait, #team .person-row:focus-within .person-portrait { transform: translateY(-5px) rotate(-1deg); }
 #team .person-copy { padding: 19px 10px 0; text-align: center; overflow-wrap: anywhere; }
 #team .person-copy h3 { font: 600 25px/1.15 Barlow,sans-serif; color: var(--crew-ink); margin: 0 0 7px; text-wrap: balance; }
@@ -116,3 +117,64 @@
 
 /* Careers hero scaled up a further 15% (1.18 x 1.15) */
 #careers .page-hero > .shell { zoom: 1.357; }
+
+/* Photo albums: six collage cards that open into a full album */
+.crew-albums { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 34px 28px; padding: 12px 8px 30px; }
+#team .album-card { --accent: var(--crew-yellow); position: relative; display: flex; flex-direction: column; gap: 0; padding: 0; text-align: left; font: inherit; color: var(--crew-ink); background: transparent; border: 0; border-radius: 14px; box-shadow: none; cursor: pointer; overflow: visible; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+#team .album-card:nth-child(3n+2) { --accent: var(--crew-coral); }
+#team .album-card:nth-child(3n) { --accent: #b9d8ff; }
+#team .album-card:hover, #team .album-card:focus-visible { transform: translateY(-6px); }
+#team .album-card.is-opening { visibility: hidden; }
+.album-pile { position: relative; display: block; aspect-ratio: 4/3; margin: 18px 18px 0; border-radius: 10px; background: transparent; overflow: visible; }
+.album-pile img { position: absolute; left: 50%; top: 50%; width: 66%; height: 70%; object-fit: cover; border: 6px solid white; border-radius: 3px; box-shadow: 0 8px 18px #14243b30; transform: translate(-50%,-50%) rotate(var(--r,0deg)); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+#team .album-pile[data-count="1"] img { width: 80%; height: 80%; transform: translate(-50%,-50%) rotate(-2deg); }
+.album-pile[data-count="2"] img:nth-child(1) { --r: 7deg; transform: translate(-38%,-52%) rotate(var(--r)); }
+.album-pile[data-count="2"] img:nth-child(2) { --r: -5deg; transform: translate(-62%,-46%) rotate(var(--r)); }
+.album-pile[data-count="3"] img:nth-child(1) { --r: 9deg; transform: translate(-30%,-56%) rotate(var(--r)); }
+.album-pile[data-count="3"] img:nth-child(2) { --r: -8deg; transform: translate(-70%,-50%) rotate(var(--r)); }
+.album-pile[data-count="3"] img:nth-child(3) { --r: 1deg; transform: translate(-50%,-44%) rotate(var(--r)); }
+#team .album-card:is(:hover,:focus-visible) .album-pile[data-count="1"] img:only-child { transform: translate(-50%,-50%) rotate(0) scale(1.05); }
+#team .album-card:is(:hover,:focus-visible) .album-pile[data-count="2"] img:nth-child(1) { transform: translate(-22%,-54%) rotate(11deg); }
+#team .album-card:is(:hover,:focus-visible) .album-pile[data-count="2"] img:nth-child(2) { transform: translate(-78%,-44%) rotate(-9deg); }
+#team .album-card:is(:hover,:focus-visible) .album-pile[data-count="3"] img:nth-child(1) { transform: translate(-14%,-58%) rotate(14deg); }
+#team .album-card:is(:hover,:focus-visible) .album-pile[data-count="3"] img:nth-child(2) { transform: translate(-86%,-50%) rotate(-13deg); }
+#team .album-card:is(:hover,:focus-visible) .album-pile[data-count="3"] img:nth-child(3) { transform: translate(-50%,-48%) rotate(0) scale(1.06); }
+.album-card-copy { display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 4px 12px; padding: 18px 22px 20px; }
+.album-card-title { font: 600 27px/1.1 Barlow,sans-serif; letter-spacing: -.01em; }
+.album-card-note { grid-column: 1; font-size: 15px; color: #465775; line-height: 1.4; }
+.album-card-count { grid-column: 2; grid-row: 1 / span 2; align-self: center; padding: 7px 12px; border-radius: 999px; background: var(--crew-paper); color: var(--crew-blue); font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .25s, color .25s; }
+#team .album-card:is(:hover,:focus-visible) .album-card-count { background: var(--crew-blue); color: white; }
+
+/* The opened album */
+html.crew-album-open { overflow: hidden; }
+.crew-album-viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: clamp(14px,3vw,40px); border: 0; background: transparent; display: none; place-items: center; overflow: hidden; }
+.crew-album-viewer[open] { display: grid; }
+.crew-album-viewer::backdrop { background: #0b1830b8; backdrop-filter: blur(4px); }
+.crew-album-viewer.is-entering::backdrop { animation: crew-fade .45s ease both; }
+.crew-album-viewer.is-leaving::backdrop { animation: crew-fade .38s ease reverse both; }
+.crew-album-panel { width: min(1180px,100%); max-height: 100%; overflow: auto; overscroll-behavior: contain; background: var(--crew-paper); border-radius: 18px; box-shadow: 0 30px 80px #0006; transform-origin: 0 0; padding: clamp(20px,3vw,38px); }
+.crew-album-head { position: sticky; top: calc(-1 * clamp(20px,3vw,38px)); z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: calc(-1 * clamp(20px,3vw,38px)) calc(-1 * clamp(20px,3vw,38px)) 26px; padding: clamp(18px,2.4vw,28px) clamp(20px,3vw,38px) 16px; background: var(--crew-paper); }
+#team .crew-album-head h3 { margin: 0; font: 600 clamp(32px,3.6vw,50px)/1.05 Barlow,sans-serif; letter-spacing: -.02em; color: var(--crew-ink); }
+.crew-album-count { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--crew-blue); }
+#team .crew-album-close { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--crew-ink); color: white; font-size: 30px; line-height: 1; cursor: pointer; transition: transform .25s, background .25s; }
+#team .crew-album-close:hover { background: var(--crew-blue); transform: rotate(90deg); }
+.crew-album-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px 26px; padding: 6px 6px 10px; }
+.crew-album-grid[data-count="1"] { grid-template-columns: minmax(0,640px); justify-content: center; }
+.crew-album-grid[data-count="2"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.crew-album-viewer.is-entering .album-photo { animation: crew-photo-in .6s cubic-bezier(.2,.85,.25,1) calc(260ms + var(--photo-index,0) * 70ms) both; }
+.crew-album-viewer.is-leaving .album-photo { animation: crew-fade .2s ease reverse both; }
+@keyframes crew-photo-in { from { opacity: 0; transform: translateY(46px) rotate(calc(var(--photo-turn) * 3)) scale(.86); } to { opacity: 1; transform: rotate(var(--photo-turn)); } }
+@keyframes crew-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 900px) {
+  .crew-albums { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 20px; }
+  .crew-album-grid, .crew-album-grid[data-count="2"] { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 18px; }
+}
+@media (max-width: 600px) {
+  .crew-albums, .crew-album-grid, .crew-album-grid[data-count="2"] { grid-template-columns: 1fr; }
+  .album-card-title { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #team .album-card, .album-pile img { transition: none; }
+  .crew-album-viewer .album-photo { animation: none !important; }
+}
+.crew-photo-wall[hidden] { display: none; }

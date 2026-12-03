@@ -191,7 +191,7 @@ The footer keeps Iris navy on every route, including Akshaa.
 
 Hero with centered copy → one enterprise trust bar with three icon-led reasons → Akshaa teaser (green) → client-logo marquee → contact. The trust bar highlights engineering-grade accuracy, imagery insight and project-paced coverage. The client marquee sits immediately above “Tell us where the site is.” The hero keeps its full-bleed field footage, with the copy centered over it. `pages.css` owns this composition, using shared tokens from `styles.css` and `motion.css`.
 
-Home opens with the approved headline "Pioneering the Future with Geospatial Excellence." and centered survey and engineering consultancy copy. The vision-and-mission and flagship-project sections have been removed from Home.
+Home opens with the headline "Geospatial Excellence" and centered survey and engineering consultancy copy. The trust-section heading has additional space below it before the reasons grid. The vision-and-mission and flagship-project sections have been removed from Home.
 
 > **The three testimonials on Home are placeholders.** Names, roles, organisations and quotes are invented for layout. An HTML comment above the block says so. Replace every one with an approved client reference, or delete the section, before this page goes live.
 
@@ -253,19 +253,37 @@ Runtime ownership: team.css owns the route-scoped --crew-blue (#1959d1), --crew-
 
 Home retains its existing technology and sector grids, with shared primary-button links to `#technology` and `#solutions`. Only the home sector heading becomes “Industry verticals”; shared navigation and the Solutions route retain their labels. Both buttons use existing navigation, focus and reduced-motion behavior. `pages.css` owns the centered action rows.
 
+The home video hero matches the photo-carousel caption typography: uppercase 700-weight headings and 600-weight supporting copy at the same responsive sizes.
+
 The shared footer places tiny INFRACON, Society for Data Science (BIT Mesra), Startup India, Google Developer Groups (GDG) and IIT Indore logos inline beneath the company description, without a separate section or visible institution names. A compact “Associations with” label sits directly above the logo group. The corrected five-association list supersedes the earlier IIT BHU/Roorkee selection. Locally hosted official-site artwork is contained on small white surfaces with reserved geometry; image alternatives retain accessible names. Sources are recorded in `assets/associations/sources.json`. The user's association statement supplies the relationship; institutional sites supply the artwork. India telephone enquiries use India: +91 95991 15441; Global (US) enquiries use +1 903 781 1119 (`tel:+19037811119`). The “working wherever the project takes us” phrase is removed.
 
 Vikas's role is Assistant Surveyor. Deep Kumar's portrait uses the full source image with a small inset and no image zoom; `team.css` owns this exception while retaining the shared full-image viewer.
 
 Manjeet Singh Dhillon's designation is “(Advisor - Water and irrigation), Retd. IES and former chairman of GFCC.” `site.js` owns the directory copy.
 
-The Akshaa page hero uses `assets/extra_images/akshaa-hero-transparent.png`, a transparent-background edit of the supplied `MixCollage-02-Nov-2026-02-09-PM-5947.jpg`. Its white outer canvas and gutters are removed, and the website frame has no border, padding or background. The original JPEG is retained. The figure remains centered at 70% of its column, with contained imagery and the shared full-image viewer. The current PNG is 1254 × 1254 with an alpha channel.
+The Akshaa page hero uses the user-provided `assets/extra_images/akshaa-detection-collage.png`, a 768 × 768 four-panel maritime and armored detection collage with black inter-panel dividers. CSS adds a subtly rounded black outer frame that scales with the image on hover. It remains contained in the existing hero frame and shared full-image viewer.
 
 ## November 2 clientele update
 
 The Home clientele strip removes Anand Raj Constructions and Royal Infra. It retains CEG, Central Railway, Eastern Railway, 50Hertz, Northern Railway, Vedanta and DMIA, and adds Northeast Frontier Railway, SA Infrastructure Consultants, SRK Consulting, ICT (Intercontinental Consultants and Technocrats), Lion Group India, SMEC, Tractebel, Arkitechno, Larsen & Toubro, Assystem, Chaitanya Projects Consultancy (CPC), BRO, Indian Army and Rodic Consultants. SMEC and Tractebel are separate clients as confirmed by the user. Existing marquee spacing, contained logos, reduced-motion behavior and decorative accessibility clones are preserved. Asset URLs are recorded in `assets/clients/sources.json`. The user confirmed SA Infra as SA Infrastructure Consultants, SRK as SRK Consulting, Lion Group as Lion Group India, and CPC as Chaitanya Projects Consultancy. Logos are downloaded locally; no hotlinked runtime assets or generated imitations are used. SA Infra uses its company-profile logo, and Lion Group uses its compact official header logo to avoid the oversized empty canvas in another source file.
 
 
-Client logos use equal 180 × 80px marquee cells and a centered 132 × 56px artwork window. `pages.css` owns this shared geometry; the marquee consumes the same variables in `motion.css`. Raster artwork is positioned proportionally using CSS custom properties on `.client-logo-art` to compensate for blank source margins, without changing or stretching original image files. SVG marks fit the same window. `assets/clients/display-sizing.json` records the source bounds and displayed dimensions. This keeps badges and wide wordmarks aligned while preserving their original aspect ratios and the scrolling behavior.
+Client logos use 180 × 80px marquee cells and a centered 132 × 56px artwork window by default. Arkitechno, BARSYL, CEG, the railway marks, BRO and Indian Army are enlarged 1.25× in widened 204px cells. `pages.css` owns the shared geometry; the marquee consumes the same variables in `motion.css`. Raster artwork is positioned proportionally using CSS custom properties on `.client-logo-art` to compensate for blank source margins, without changing or stretching original image files. SVG marks fit the same window. `assets/clients/display-sizing.json` records the source bounds and base dimensions within the default artwork window. This keeps badges and wide wordmarks aligned while preserving their original aspect ratios and the scrolling behavior.
 
 SMEC and Larsen & Toubro use local light-background SVG variants in the white clientele rail. SMEC retains its blue symbol and red detail, with dark text and the original white SJ backing; L&T retains its paths in brand blue. The original white artwork is preserved alongside each variant. L&T remains between Arkitechno and Assystem; this slot must never look like an empty gap.
+
+## December 3 footer, solutions and careers update
+
+The footer incubation heading reads “Incubated by,” with “In association with” retained. Solution cards call their listed approaches “Technologies,” and the service heading is singular “Road & highway.” Aditya Raj's team portrait uses a tighter crop while the image viewer retains the full source; the Image Annotation Expert careers posting is removed.
+
+## December 4 team festival photo
+
+The user-provided 1024 × 768 dinner photo is the third entry in the Team page's Festivals album. It is also included automatically in All Moments.
+
+The user-provided third anniversary photo is stored under `assets/fun_team/3rd Anniversary` and appears in its own Team album. All Moments includes it automatically.
+
+The user-provided exhibition photo is stored under `assets/fun_team/Official Events` and added to the Official Events album. All Moments includes it automatically.
+
+The user-provided 1024 × 768 blood donation camp photo is stored under `assets/fun_team/Outings` and added to the Outings album. All Moments includes it automatically.
+
+The user-provided 1365 × 768 festival gathering photo is added as an additional entry in the Team page's Festivals album.
