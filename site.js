@@ -483,14 +483,14 @@
   });
 
   const team = [
-    ["Nikhil Saini", "Founder & CEO", "nikhil.png"],
+    ["Nikhil Saini", "Founder & CEO", "nikhil-2026-desk.jpg"],
     ["Deep Kumar", "Co-founder & CTO", "deep-2026-blazer.jpg"],
     [
       "Manjeet Singh Dhillon",
       "(Advisor - Water and irrigation), Retd. IES and former chairman of GFCC.",
       "manjeet_dhillon.png",
     ],
-    ["Saumya Verma", "AGM · Business Development", "saumya.png"],
+    ["Saumya Verma", "AGM · Business Development", "saumya-2026-portrait.jpg"],
     ["Hitesh Sharma", "Project Manager", "hitesh-2026.jpg"],
     ["Ashish Suhag", "Project Coordinator", "ashish-2026-portrait.jpg"],
     ["Aditya Raj", "Business analyst", "adityaraj.png"],
@@ -498,7 +498,7 @@
     ["Vikar Chaudhary", "Assistant Surveyor", "vikas-2026-portrait.jpg"],
     ["Arko Halder", "UI/UX & content", "arko.jpeg"],
     ["Lakshay Sharma", "AI Team", "lakshay.jpeg"],
-    ["Parth Gupta", "AI Team", "parth.jpeg"],
+    ["Parth Gupta", "AI Team", "parth-2026-headshot.jpg"],
     ["Sahil Pazare", "AI Team", "sahil-2026-headshot.jpg"],
   ];
   const teamGrid = document.querySelector("#team-grid");
