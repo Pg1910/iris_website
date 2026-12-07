@@ -680,3 +680,25 @@ body #technology .page-hero h1 {
     max-height: calc(var(--footer-logo) * 1.22 - 6px);
   }
 }
+
+/* Akshaa hero: one even dark green, without the lighter radar sweep and the
+   lime glow that split the background into two tones */
+#akshaa .ak-radar i {
+  display: none;
+}
+#akshaa .ak-hero::before {
+  background: radial-gradient(
+    54% 74% at 6% 96%,
+    rgba(40, 88, 61, 0.6),
+    transparent 70%
+  );
+}
+
+/* Solutions hero: GNSS base station in the mountains behind the title, with a
+   navy wash so the white heading stays readable */
+#solutions .solutions-hero {
+  background:
+    linear-gradient(180deg, rgba(6, 30, 52, 0.62) 0%, rgba(6, 30, 52, 0.5) 55%, rgba(6, 30, 52, 0.7) 100%),
+    url("assets/extra_images/solutions-hero-gnss-mountain.jpg") center 45% / cover no-repeat;
+  animation: none;
+}

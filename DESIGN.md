@@ -215,7 +215,7 @@ Sectors are full-width rows that alternate: copy left / image right, then image 
 
 The latest user prompt owns the blue-versus-Akshaa-green palette and broader design changes. The team page uses candid team photography and the updated informal introduction. Index content, source imagery and existing contact destinations own the remaining business facts.
 
-Team roles: Nikhil Saini — Founder & CEO; Aditya Raj — Business analyst; Ashish — Project manager; Hitesh — Lead survey expert; Vikas — Assistant Surveyor. Piyush appears before Vikas after their requested swap. Other roles are preserved.
+Team roles: Nikhil Saini — Founder & CEO; Aditya Raj — Business Analyst; Ashish — Project manager; Hitesh — Lead survey expert; Vikash Sorout — Assistant Surveyor. Piyush appears before Vikash Sorout after their requested swap. Other roles are preserved.
 
 Contact destinations: general enquiries `info@irisaerial.in`; global enquiries `global@irisaerial.in`; applications `careers@irisaerial.in`; product enquiries `akshaa@irisaerial.in`. The office address remains B-142, Sector 8, Dwarka, opposite Pathway Library, New Delhi 110077. Solutions enquiries open Home contact with a relevant email subject. Case studies remain a direct PDF download.
 
@@ -284,6 +284,24 @@ The user-provided third anniversary photo is stored under `assets/fun_team/3rd A
 
 The user-provided exhibition photo is stored under `assets/fun_team/Official Events` and added to the Official Events album. All Moments includes it automatically.
 
+The user-provided speaker photo is stored under `assets/fun_team/Official Events` and added to the Official Events album. All Moments includes it automatically.
+
+The user-provided expo booth photo is stored under `assets/fun_team/Official Events` and added to the Official Events album. All Moments includes it automatically.
+
+The user-provided game night photo is stored under `assets/fun_team/Outings` and added to the Outings album. All Moments includes it automatically.
+
+The user-provided anniversary outing photo is stored under `assets/fun_team/3rd Anniversary` and added to the 3rd Anniversary album. All Moments includes it automatically.
+
+The user-provided team turf photo is stored under `assets/fun_team/Outings` and added to the Outings album. All Moments includes it automatically.
+
+The user-provided exhibition conversation photo is stored under `assets/fun_team/Official Events` and added to the Official Events album. All Moments includes it automatically.
+
+The user-provided movie night photo is stored under `assets/fun_team/Outings` and added to the Outings album. All Moments includes it automatically.
+
 The user-provided 1024 × 768 blood donation camp photo is stored under `assets/fun_team/Outings` and added to the Outings album. All Moments includes it automatically.
 
 The user-provided 1365 × 768 festival gathering photo is added as an additional entry in the Team page's Festivals album.
+
+The user-provided GNSS survey photo is stored under `assets/fun_team` and added to the Site Visits album. All Moments includes it automatically.
+
+The user-provided safari group photo replaces the third photo in the 3rd Anniversary album. All Moments includes it automatically.
