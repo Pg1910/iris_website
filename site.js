@@ -493,9 +493,11 @@
     ["Saumya Verma", "AGM · Business Development", "saumya-2026-portrait-wide.jpg"],
     ["Hitesh Sharma", "Project Manager", "hitesh-2026.jpg"],
     ["Ashish Suhag", "Project Coordinator", "ashish-2026-portrait.jpg"],
+    ["Ravi Rai", "Accounts & Finance", "ravi-rai-portrait.png"],
     ["Aditya Raj", "Business Analyst", "adityaraj.png"],
-    ["Piyush Gupta", "Technical Lead - AI Division", "piyush-2026-photo.jpg"],
-    ["Vikash Sorout", "Assistant Surveyor", "vikas-2026-portrait.jpg"],
+    ["Piyush Gupta", "HOD Akshaa", "piyush-2026-photo.jpg"],
+    ["Shivangi Rai", "Accounts & Finance", "shivangi-rai-portrait.jpg"],
+    ["Vikash Sorout", "Survey Team", "vikas-2026-portrait.jpg"],
     ["Arko Halder", "UI/UX & content", "arko.jpeg"],
     ["Lakshay Sharma", "AI Team", "lakshay.jpeg"],
     ["Parth Gupta", "AI Team", "parth-2026-headshot.jpg"],
@@ -506,6 +508,7 @@
     const article = document.createElement("article");
     article.className = `person-row${index < 2 ? " person-row-lead" : ""}`;
     if (name === "Aditya Raj") article.classList.add("person-row-aditya");
+    if (name === "Ravi Rai") article.classList.add("person-row-ravi");
     const portrait = document.createElement("div");
     portrait.className = "person-portrait";
     const image = document.createElement("img");
@@ -583,8 +586,8 @@
   if (albumSource && albumCards && albumViewer) {
     const photos = [...albumSource.querySelectorAll(".album-photo")];
     const albums = [
-      { title: "Official Events", note: "Expos, talks and conferences", photos: [1, 10, 5, 19, 4, 46, 12, 41, 9, 17, 18, 42] },
-      { title: "Site Visits", note: "Out on the ground", photos: [3, 6, 30, 31, 32, 33, 34, 40] },
+      { title: "Expo & Conferences", note: "Expos, talks and conferences", photos: [1, 10, 5, 19, 4, 46, 12, 41, 9, 17, 18, 42] },
+      { title: "Operations", note: "Out on the ground", photos: [3, 6, 30, 31, 32, 33, 34, 40] },
       { title: "Office Fun", note: "Breaks, games and cake", photos: [2, 13, 20, 48, 49, 50] },
       { title: "Outings", note: "Days away from the desk", photos: [11, 36, 38, 43, 45, 47] },
       { title: "Festivals", note: "Celebrating together", photos: [8, 14, 22, 29, 51, 52] },

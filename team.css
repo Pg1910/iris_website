@@ -50,6 +50,7 @@
 #team .people-grid .person-portrait .image-open { display: block; width: 100%; height: 280px; border-radius: 4px; background: transparent; cursor: zoom-in; }
 #team .people-grid .person-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; mix-blend-mode: normal; }
 #team .people-grid .person-row-aditya .person-portrait img { object-position: center 50%; transform: translateX(-9%) scale(1.5); }
+#team .people-grid .person-row-ravi .person-portrait img { object-position: center top; }
 #team .people-grid .person-row:nth-child(-n+2) .person-portrait .image-open { height: 390px; }
 #team .people-grid .person-row:nth-child(-n+2) .person-portrait img { height: 100%; }
 #team .people-grid .person-row:nth-child(2) .person-portrait img { object-fit: cover; object-position: center 20%; }
@@ -191,3 +192,14 @@ html.crew-album-open { overflow: hidden; }
 #team .album-photo img[src*="official-event-keynote-speaker"] { object-position: 60% 14%; }
 #team .album-photo img[src*="office-fun-qna"] { object-position: center 30%; }
 #team .album-photo img[src*="festival-holi-gift-box"] { object-position: center 30%; }
+
+/* Desktop: the last five profiles share one row (five across) */
+@media (min-width: 1101px) {
+  #team .people-grid { grid-template-columns: repeat(60,minmax(0,1fr)); gap: 42px 0; margin-inline: -12px; }
+  #team .people-grid .person-row { margin-inline: 12px; }
+  #team .people-grid .person-row, #team .people-grid .person-row:last-child { grid-column: span 15; }
+  #team .people-grid .person-row:nth-child(-n+2) { grid-column: span 30; }
+  #team .people-grid .person-row:nth-last-child(-n+5) { grid-column: span 12; }
+  #team .people-grid .person-row:nth-last-child(-n+5) .person-portrait .image-open { height: auto; aspect-ratio: 289 / 280; }
+  #team .people-grid .person-row:nth-last-child(-n+5) h3 { font-size: 23px; }
+}
