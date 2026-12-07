@@ -484,18 +484,18 @@
 
   const team = [
     ["Nikhil Saini", "Founder & CEO", "nikhil-2026-desk.jpg"],
-    ["Deep Kumar", "Co-founder & CTO", "deep-2026-blazer.jpg"],
+    ["Deep Kumar", "Co-founder & CTO", "deep-2026-team-portrait.jpeg"],
     [
       "Manjeet Singh Dhillon",
       "(Advisor - Water and irrigation), Retd. IES and former chairman of GFCC.",
       "manjeet_dhillon.png",
     ],
-    ["Saumya Verma", "AGM · Business Development", "saumya-2026-portrait.jpg"],
+    ["Saumya Verma", "AGM · Business Development", "saumya-2026-portrait-wide.jpg"],
     ["Hitesh Sharma", "Project Manager", "hitesh-2026.jpg"],
     ["Ashish Suhag", "Project Coordinator", "ashish-2026-portrait.jpg"],
-    ["Aditya Raj", "Business analyst", "adityaraj.png"],
-    ["Piyush Gupta", "Technical Lead - AI division", "piyush-2026-headshot.jpg"],
-    ["Vikar Chaudhary", "Assistant Surveyor", "vikas-2026-portrait.jpg"],
+    ["Aditya Raj", "Business Analyst", "adityaraj.png"],
+    ["Piyush Gupta", "Technical Lead - AI Division", "piyush-2026-photo.jpg"],
+    ["Vikash Sorout", "Assistant Surveyor", "vikas-2026-portrait.jpg"],
     ["Arko Halder", "UI/UX & content", "arko.jpeg"],
     ["Lakshay Sharma", "AI Team", "lakshay.jpeg"],
     ["Parth Gupta", "AI Team", "parth-2026-headshot.jpg"],
@@ -583,12 +583,12 @@
   if (albumSource && albumCards && albumViewer) {
     const photos = [...albumSource.querySelectorAll(".album-photo")];
     const albums = [
-      { title: "Official Events", note: "Expos, talks and conferences", photos: [1, 4, 5, 9, 10, 12, 19, 16, 17, 18] },
-      { title: "Site Visits", note: "Out on the ground", photos: [3, 6, 30, 31, 32, 33, 34] },
-      { title: "Office Fun", note: "Breaks, games and cake", photos: [2, 13, 20] },
-      { title: "Outings", note: "Days away from the desk", photos: [11, 21, 36, 38, 39] },
-      { title: "Festivals", note: "Celebrating together", photos: [7, 8, 14, 22, 29] },
-      { title: "3rd Anniversary", note: "Celebrating three years together", photos: [15, 23, 24, 25, 26, 27, 28] },
+      { title: "Official Events", note: "Expos, talks and conferences", photos: [1, 10, 5, 19, 4, 46, 12, 41, 9, 17, 18, 42] },
+      { title: "Site Visits", note: "Out on the ground", photos: [3, 6, 30, 31, 32, 33, 34, 40] },
+      { title: "Office Fun", note: "Breaks, games and cake", photos: [2, 13, 20, 48, 49, 50] },
+      { title: "Outings", note: "Days away from the desk", photos: [11, 36, 38, 43, 45, 47] },
+      { title: "Festivals", note: "Celebrating together", photos: [8, 14, 22, 29, 51, 52] },
+      { title: "3rd Anniversary", note: "Celebrating three years together", photos: [53, 25, 26, 27, 28, 44, 54] },
     ];
     const panel = albumViewer.querySelector(".crew-album-panel");
     const grid = albumViewer.querySelector("#crew-album-viewer-grid");

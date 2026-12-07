@@ -59,6 +59,10 @@
 #team .person-row:nth-child(-n+2) h3 { font-size: 33px; }
 #team .member-role { display: block; font-size: 16px; color: #465775; line-height: 1.45; text-wrap: balance; }
 .crew-album { background: #fff; }
+#team .crew-album .crew-section-heading { grid-template-columns: 1.12fr 1fr; gap: 40px; }
+#team .crew-album .crew-section-heading > p { max-width: none; font-size: clamp(18px,1.5vw,20px); }
+#team .crew-album .crew-section-heading > p > .crew-album-lead { display: block; white-space: nowrap; font-size: clamp(20px,1.5vw,22px); font-weight: 400; text-align: left; line-height: 1.3; }
+#team .crew-album .crew-section-heading > p > .crew-album-support { display: block; margin-top: 2px; font-size: calc(.9em - 1px); line-height: 1.4; }
 .crew-photo-wall { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: 38px 28px; padding: 12px 8px 30px; }
 #team .album-photo { margin: 0; padding: 10px 10px 0; border: 1px solid #dce3ed; background: white; box-shadow: 0 7px 20px #14243b12; transform: rotate(var(--photo-turn)); transition: transform .25s,box-shadow .25s; min-width: 0; }
 #team .album-photo:nth-child(3n+2) { margin-top: 26px; }
@@ -171,10 +175,19 @@ html.crew-album-open { overflow: hidden; }
 }
 @media (max-width: 600px) {
   .crew-albums, .crew-album-grid, .crew-album-grid[data-count="2"] { grid-template-columns: 1fr; }
+  #team .crew-album .crew-section-heading { grid-template-columns: 1fr; }
   .album-card-title { font-size: 24px; }
+}
+@media (max-width: 400px) {
+  #team .crew-album .crew-section-heading > p > .crew-album-lead { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   #team .album-card, .album-pile img { transition: none; }
   .crew-album-viewer .album-photo { animation: none !important; }
 }
 .crew-photo-wall[hidden] { display: none; }
+
+/* Speaker photo: tall shot, keep the face in frame */
+#team .album-photo img[src*="official-event-keynote-speaker"] { object-position: 60% 14%; }
+#team .album-photo img[src*="office-fun-qna"] { object-position: center 30%; }
+#team .album-photo img[src*="festival-holi-gift-box"] { object-position: center 30%; }
