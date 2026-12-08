@@ -45,7 +45,8 @@
 #team .people-grid .person-row:nth-child(-n+2) { grid-column: span 6; }
 #team .person-portrait { border: 9px solid white; border-top-color: var(--crew-yellow); border-radius: 12px; background: white; box-shadow: 0 5px 0 #14243b12; transition: transform .25s; }
 #team .person-row:nth-child(3n+2) .person-portrait { border-top-color: var(--crew-coral); }
-#team .person-row:nth-child(3n) .person-portrait { border-top-color: #b9d8ff; }
+#team .person-row:nth-child(3n) .person-portrait,
+#team .person-row-ravi .person-portrait { border-top-color: #b9d8ff; }
 #team .person-portrait::after { display: none; }
 #team .people-grid .person-portrait .image-open { display: block; width: 100%; height: 280px; border-radius: 4px; background: transparent; cursor: zoom-in; }
 #team .people-grid .person-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; mix-blend-mode: normal; }
