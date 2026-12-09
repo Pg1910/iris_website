@@ -204,3 +204,8 @@ html.crew-album-open { overflow: hidden; }
   #team .people-grid .person-row:nth-last-child(-n+5) .person-portrait .image-open { height: auto; aspect-ratio: 289 / 280; }
   #team .people-grid .person-row:nth-last-child(-n+5) h3 { font-size: 23px; }
 }
+
+/* Closing line under the team photos */
+#team .people-more { margin-top: clamp(40px, 5vw, 64px); text-align: center; }
+#team .people-more-lead { margin: 0; font: 600 clamp(24px, 2.2vw, 30px)/1.25 Barlow, sans-serif; color: var(--crew-ink); }
+#team .people-more-support { margin: 8px 0 0; font-size: 17px; line-height: 1.5; color: #465775; }
