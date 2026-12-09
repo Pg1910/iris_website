@@ -702,3 +702,102 @@ body #technology .page-hero h1 {
     url("assets/extra_images/solutions-hero-gnss-mountain.jpg") center 45% / cover no-repeat;
   animation: none;
 }
+
+/* Clientele strip: a "Trusted by" title above the moving logos */
+.client-band .client-band-title {
+  margin: 0;
+  padding: clamp(18px, 2.8vh, 28px) var(--gutter) 0;
+  text-align: center;
+  color: #111;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 1.9vw, 28px);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* one white band: no blue wash behind the title */
+#home .client-band {
+  background: #fff;
+  --contour-opacity: 0;
+}
+#home .client-band .client-band-title + .marquee {
+  padding-top: clamp(10px, 1.6vh, 16px);
+}
+
+/* Footer "Talk to us": both emails on one line, both phone numbers on one
+   line, and the column sized to its content so it ends at the right margin */
+@media (min-width: 1001px) {
+  .site-footer .footer-top {
+    grid-template-columns: 1.35fr 0.65fr 0.65fr max-content;
+  }
+  /* room under the brand text for the logo row, which sits along the bottom */
+  .site-footer .footer-brand {
+    padding-bottom: calc(20px + 8px + var(--footer-logo) + 6px);
+  }
+}
+
+/* CSIR-CRRI wordmark: a little smaller so it sits evenly with the other logos */
+@media (min-width: 1001px) {
+  .site-footer .partner-group .association-link-csir {
+    width: calc(var(--footer-logo) * 1.75);
+  }
+  .site-footer .partner-group .association-link-csir img {
+    max-height: calc(var(--footer-logo) * 0.72);
+  }
+}
+
+/* Footer bottom-right: the brand tagline in the logo's own stencil lettering */
+.footer-bottom .footer-tagline {
+  display: block;
+  width: auto;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Footer "Talk to us": India and Global (US) side by side, then the office
+   address with directions, then the social links, each under a small heading */
+.footer-links .contact-subhead {
+  margin: 0 0 6px;
+  color: var(--navy);
+  font: 600 14px/1.4 var(--font-body);
+}
+.footer-links .contact-regions {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 14px 44px;
+}
+.footer-links .contact-region,
+.footer-links .contact-office {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+.footer-links .contact-office {
+  margin-top: 8px;
+}
+.footer-links .contact-directions {
+  margin-top: 2px;
+  color: var(--cyan);
+  font-weight: 600;
+}
+.footer-links .contact-connect {
+  margin: 8px 0 0;
+}
+.footer-top > .footer-col:nth-of-type(4) .socials {
+  margin-top: 4px;
+}
+@media (max-width: 420px) {
+  .footer-links .contact-regions {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 761px) {
+  .footer-links .contact-office .address {
+    white-space: nowrap;
+  }
+}
